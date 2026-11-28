@@ -1,0 +1,51 @@
+# CLAUDE.md
+
+Este repositório é **público**. Ele é publicado pelo GitHub Pages e só deve conter
+a página (`index.html`) e as ROMs. Não ponha aqui código-fonte dos jogos, caminhos
+locais, dados pessoais nem notas internas.
+
+## Como funciona
+
+- Site estático no GitHub Pages: branch `main`, pasta `/ (root)`. Cada push publica
+  o site de novo (cerca de 1 minuto; aparece na aba *Actions* como
+  "pages build and deployment").
+- `.nojekyll` (vazio) faz o Pages servir os arquivos como estão. Não remova.
+- O repositório precisa continuar público: no plano gratuito, um repositório privado
+  perde o Pages e o site sai do ar.
+- O WebMSX baixa a ROM por JavaScript no navegador, então o servidor precisa mandar
+  `Access-Control-Allow-Origin`. O GitHub Pages manda `*`. Google Drive, Dropbox e
+  anexos de *Releases* do GitHub **não** servem (redirecionam, sem CORS). Hospede as
+  ROMs aqui mesmo.
+- Cache: o Pages manda `Cache-Control: max-age=600`; quem já abriu o jogo pode
+  receber a ROM antiga por até 10 minutos. Se for preciso forçar a versão nova para
+  todos, use `data-rom="arquivo.rom?v=X.Y.Z"` (o servidor ignora o parâmetro). Por
+  enquanto o dono preferiu não usar isso.
+
+## index.html
+
+- Página em pt-BR, uma lista `<ul>` com um `<li>` por jogo.
+- Cada link tem `data-rom` (arquivo, relativo à página) e `data-machine` (máquina do
+  WebMSX). Um script monta o `href` a partir de `location.href`, então nenhum domínio
+  ou usuário fica fixo no HTML. Mantenha assim.
+- URL gerada:
+  `https://webmsx.org/?M=<máquina>&P=RAMNORMAL,NODISK&ROM=<URL codificada>&ROM_FORMAT=Normal`
+  - `M`: `MSX1A` para jogos de MSX1; `MSX2A` (ou `MSX2PA` para MSX2+) para os outros.
+  - `P=RAMNORMAL,NODISK`: RAM normal, sem drive de disco.
+  - `ROM_FORMAT=Normal`: ROM simples de até 32 KB, sem mapper. Se entrar uma ROM com
+    mapper (ASCII8, ASCII16, Konami...), o formato fixo no script precisa virar um
+    atributo por jogo (por exemplo `data-format`), com o nome que o WebMSX usa.
+
+## Adicionar ou atualizar uma ROM
+
+1. Copie a ROM final do jogo para a raiz do repositório. Se o jogo tem versões
+   licenciadas, use a **freeware** ("THIS GAME IS FREEWARE"), nunca a "PLAYTEST COPY".
+2. Confira a versão: nos jogos daqui, a ROM começa com `AB` e os bytes em `0010h` são
+   maior, menor e patch. `xxd -s 16 -l 3 arquivo.rom` → `01 02 04` = 1.2.4.
+3. Jogo novo: acrescente o `<li>` no `index.html`, no mesmo formato dos existentes:
+   `<li><a data-rom="arquivo.rom" data-machine="MSX1A" href="#">Nome</a>: descrição curta.</li>`
+4. Não renomeie ROMs já publicadas: os links do WebMSX podem ter sido compartilhados.
+5. Atualize a tabela de jogos do `README.md`.
+6. Commit com a versão na mensagem (por exemplo "Palavrale 1.2.5").
+
+Depois do push, confira o CORS da ROM publicada:
+`curl -sI https://<usuário>.github.io/playhere/arquivo.rom | grep -i access-control`
