@@ -50,5 +50,6 @@ locais, dados pessoais nem notas internas.
 5. Atualize a tabela de jogos do `README.md`.
 6. Commit com a versão na mensagem (por exemplo "Palavrale 1.2.5").
 
-Depois do push, confira o CORS da ROM publicada:
+Depois do push, confira o CORS da ROM publicada com
 `curl -sI https://<usuário>.github.io/playhere/arquivo.rom | grep -i access-control`
+ou abra o jogo pela página: se ele carregar no WebMSX, o CORS está funcionando.
