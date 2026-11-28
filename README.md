@@ -1,6 +1,7 @@
 # Jogue aqui
 
-Jogos de MSX para jogar direto no navegador, sem instalar nada.
+Jogos de MSX para jogar direto no navegador, sem instalar nada. Todos os jogos são de
+autoria de JCCyC.
 
 Este repositório hospeda, pelo GitHub Pages, as ROMs de jogos de MSX e uma página com
 links que abrem cada jogo no [WebMSX](https://webmsx.org/), um emulador de MSX que
@@ -16,7 +17,7 @@ roda no navegador. O WebMSX baixa a ROM deste site e a carrega como um cartucho.
 
 ## Como jogar
 
-Abra a página do site e clique no nome do jogo. A ROM também pode ser baixada e usada
+Abra a página do site e clique em "Jogar" no jogo escolhido. A ROM também pode ser baixada e usada
 em outro emulador (como o openMSX) ou num cartucho flash em um MSX de verdade.
 
 ## Como funciona

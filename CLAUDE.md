@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Este repositório é **público**. Ele é publicado pelo GitHub Pages e só deve conter
-a página (`index.html`) e as ROMs. Não ponha aqui código-fonte dos jogos, caminhos
+a página (`index.html`), as ROMs e os screenshots dos jogos (`img/`). Não ponha aqui código-fonte dos jogos, caminhos
 locais, dados pessoais nem notas internas.
 
 ## Como funciona
@@ -35,6 +35,19 @@ locais, dados pessoais nem notas internas.
     mapper (ASCII8, ASCII16, Konami...), o formato fixo no script precisa virar um
     atributo por jogo (por exemplo `data-format`), com o nome que o WebMSX usa.
 
+- Cada jogo é um `<li class="jogo">` com título, máquina, descrição, dois screenshots
+  (`img/<rom>-titulo.png` e `img/<rom>-jogo.png`, 256×192, a área ativa da tela do
+  MSX, sem borda) e o botão "Jogar" (`<a class="jogar" data-rom=... data-machine=...>`).
+  O CSS amplia as imagens com `image-rendering: pixelated`.
+- O autor dos jogos é JCCyC; a página diz isso no cabeçalho e no rodapé.
+
+## Screenshots
+
+Tire-os da ROM publicada, no openMSX (máquina `C-BIOS_MSX1`), com
+`screenshot -raw` (320×240 com borda) e recorte a área ativa:
+`convert shot.png -crop 256x192+32+24 +repage img/<rom>-titulo.png`.
+Sem Xvfb não há renderizador; rode o openMSX com `xvfb-run -a`.
+
 ## Adicionar ou atualizar uma ROM
 
 1. Copie a ROM final do jogo para a raiz do repositório. Se o jogo tem linhas de
@@ -44,8 +57,8 @@ locais, dados pessoais nem notas internas.
    Nunca a "PLAYTEST COPY".
 2. Confira a versão: nos jogos daqui, a ROM começa com `AB` e os bytes em `0010h` são
    maior, menor e patch. `xxd -s 16 -l 3 arquivo.rom` → `01 02 04` = 1.2.4.
-3. Jogo novo: acrescente o `<li>` no `index.html`, no mesmo formato dos existentes:
-   `<li><a data-rom="arquivo.rom" data-machine="MSX1A" href="#">Nome</a>: descrição curta.</li>`
+3. Jogo novo: acrescente o `<li class="jogo">` no `index.html`, copiando um dos
+   existentes, e os dois screenshots em `img/`.
 4. Não renomeie ROMs já publicadas: os links do WebMSX podem ter sido compartilhados.
 5. Atualize a tabela de jogos do `README.md`.
 6. Commit com a versão na mensagem (por exemplo "Palavrale 1.2.5").

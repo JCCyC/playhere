@@ -5,20 +5,157 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jogue aqui: jogos de MSX</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
-  li { margin: .5rem 0; }
-  .agradecimento { font-style: italic; color: #808080; }
+  :root {
+    --fundo: #0b0d1a;
+    --cartao: #151a33;
+    --borda: #2a3263;
+    --texto: #e6e9ff;
+    --suave: #9aa3d4;
+    --ciano: #5ce1e6;
+    --amarelo: #e0d35c;
+    --magenta: #e05cb5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.55;
+    color: var(--texto);
+    background:
+      radial-gradient(circle at 20% 10%, #1d2452 0, transparent 40%),
+      radial-gradient(circle at 85% 30%, #2b1840 0, transparent 35%),
+      var(--fundo);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  /* Céu estrelado discreto, só com CSS */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, #fff8 50%, transparent 51%),
+      radial-gradient(1px 1px at 30% 70%, #fff6 50%, transparent 51%),
+      radial-gradient(1px 1px at 55% 35%, #fff8 50%, transparent 51%),
+      radial-gradient(1px 1px at 75% 80%, #fff5 50%, transparent 51%),
+      radial-gradient(1px 1px at 90% 15%, #fff7 50%, transparent 51%),
+      radial-gradient(1px 1px at 45% 90%, #fff6 50%, transparent 51%);
+    background-size: 300px 300px;
+  }
+  main, header, footer { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+  header { text-align: center; padding-top: 3rem; padding-bottom: 1.5rem; }
+  h1 {
+    margin: 0;
+    font-family: ui-monospace, "Courier New", monospace;
+    font-size: clamp(2.2rem, 7vw, 4rem);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, var(--ciano), var(--amarelo), var(--magenta));
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .subtitulo { margin: .5rem 0 0; color: var(--suave); font-size: 1.1rem; }
+  .autor { margin: 1rem 0 0; font-size: 1.15rem; }
+  .autor strong {
+    font-size: 1.3rem;
+    font-family: ui-monospace, "Courier New", monospace;
+    color: var(--amarelo);
+    letter-spacing: .08em;
+  }
+  a { color: var(--ciano); }
+  .jogos { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
+  .jogo {
+    background: linear-gradient(180deg, #1a2040, var(--cartao));
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px #0008;
+  }
+  .jogo h2 {
+    margin: 0 0 .25rem;
+    font-family: ui-monospace, "Courier New", monospace;
+    letter-spacing: .06em;
+    font-size: 1.6rem;
+  }
+  .jogo h2 .maquina {
+    font-size: .8rem; vertical-align: middle; margin-left: .5rem;
+    padding: .1rem .5rem; border-radius: 999px;
+    border: 1px solid var(--borda); color: var(--suave); letter-spacing: 0;
+  }
+  .jogo p { margin: 0 0 1rem; color: var(--suave); }
+  .telas { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+  .telas figure { margin: 0; }
+  .telas img {
+    display: block; width: 100%; height: auto;
+    aspect-ratio: 4 / 3;
+    image-rendering: pixelated;
+    border-radius: 6px;
+    border: 2px solid #000;
+    outline: 1px solid var(--borda);
+    background: #000;
+  }
+  .telas figcaption { font-size: .85rem; color: var(--suave); text-align: center; margin-top: .35rem; }
+  .jogar {
+    display: inline-block;
+    padding: .65rem 1.6rem;
+    border-radius: 8px;
+    background: var(--ciano);
+    color: #071018;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    box-shadow: 0 0 0 0 #5ce1e680;
+    transition: transform .1s, box-shadow .2s;
+  }
+  .jogar:hover, .jogar:focus-visible { transform: translateY(-2px); box-shadow: 0 0 18px 2px #5ce1e680; }
+  footer { text-align: center; color: var(--suave); padding-top: 2.5rem; padding-bottom: 3rem; font-size: .95rem; }
+  .agradecimento { font-style: italic; }
+  @media (max-width: 34rem) {
+    .telas { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-<h1>Jogue aqui</h1>
-<p>Jogos de MSX para jogar no navegador, no <a href="https://webmsx.org/">WebMSX</a>.</p>
-<ul>
-  <li><a data-rom="pvrale.rom" data-machine="MSX1A" href="#">Palavrale</a>: Wordle em português do Brasil.</li>
-  <li><a data-rom="skyfight.rom" data-machine="MSX1A" href="#">Skyfighter</a>: duelo de naves entre asteroides, para dois jogadores ou contra o computador.</li>
-  <li><a data-rom="terrafnt.rom" data-machine="MSX1A" href="#">Terra Front</a>: tiro espacial contra ondas de naves inimigas.</li>
+<header>
+  <h1>Jogue aqui</h1>
+  <p class="subtitulo">Jogos de MSX para jogar no navegador, no <a href="https://webmsx.org/">WebMSX</a>. Sem instalar nada.</p>
+  <p class="autor">Jogos criados por <strong>JCCyC</strong></p>
+</header>
+<main>
+<ul class="jogos">
+  <li class="jogo">
+    <h2>Palavrale <span class="maquina">MSX1</span></h2>
+    <p>Wordle em português do Brasil.</p>
+    <div class="telas">
+      <figure><img src="img/pvrale-titulo.png" width="256" height="192" alt="Tela-título do Palavrale" loading="lazy"><figcaption>Tela-título</figcaption></figure>
+      <figure><img src="img/pvrale-jogo.png" width="256" height="192" alt="Palavrale durante o jogo" loading="lazy"><figcaption>Jogando</figcaption></figure>
+    </div>
+    <a class="jogar" data-rom="pvrale.rom" data-machine="MSX1A" href="#">▶ Jogar</a>
+  </li>
+  <li class="jogo">
+    <h2>Skyfighter <span class="maquina">MSX1</span></h2>
+    <p>Duelo de naves entre asteroides, para dois jogadores ou contra o computador.</p>
+    <div class="telas">
+      <figure><img src="img/skyfight-titulo.png" width="256" height="192" alt="Tela-título do Skyfighter" loading="lazy"><figcaption>Tela-título</figcaption></figure>
+      <figure><img src="img/skyfight-jogo.png" width="256" height="192" alt="Skyfighter durante o jogo" loading="lazy"><figcaption>Jogando</figcaption></figure>
+    </div>
+    <a class="jogar" data-rom="skyfight.rom" data-machine="MSX1A" href="#">▶ Jogar</a>
+  </li>
+  <li class="jogo">
+    <h2>Terra Front <span class="maquina">MSX1</span></h2>
+    <p>Tiro espacial contra ondas de naves inimigas.</p>
+    <div class="telas">
+      <figure><img src="img/terrafnt-titulo.png" width="256" height="192" alt="Tela-título do Terra Front" loading="lazy"><figcaption>Tela-título</figcaption></figure>
+      <figure><img src="img/terrafnt-jogo.png" width="256" height="192" alt="Terra Front durante o jogo" loading="lazy"><figcaption>Jogando</figcaption></figure>
+    </div>
+    <a class="jogar" data-rom="terrafnt.rom" data-machine="MSX1A" href="#">▶ Jogar</a>
+  </li>
 </ul>
-<p class="agradecimento">(Obrigado a <strong>Alessander Goulart</strong> pela dica de como usar o GitHub Pages)</p>
+</main>
+<footer>
+  <p>Todos os jogos desta página são de autoria de <strong>JCCyC</strong>.</p>
+  <p class="agradecimento">(Obrigado a <strong>Alessander Goulart</strong> pela dica de como usar o GitHub Pages)</p>
+</footer>
 <script>
   // Monta o link do WebMSX a partir do endereço desta página, para não fixar o domínio.
   for (const a of document.querySelectorAll("a[data-rom]")) {
