@@ -8,9 +8,11 @@ roda no navegador. O WebMSX baixa a ROM deste site e a carrega como um cartucho.
 
 ## Jogos
 
-| Jogo      | Máquina | Arquivo      | Descrição                     |
-|-----------|---------|--------------|-------------------------------|
-| Palavrale | MSX1    | `pvrale.rom` | Wordle em português do Brasil |
+| Jogo        | Máquina | Arquivo        | Descrição                                         |
+|-------------|---------|----------------|---------------------------------------------------|
+| Palavrale   | MSX1    | `pvrale.rom`   | Wordle em português do Brasil                     |
+| Skyfighter  | MSX1    | `skyfight.rom` | Duelo de naves entre asteroides, 1 ou 2 jogadores |
+| Terra Front | MSX1    | `terrafnt.rom` | Tiro espacial contra ondas de naves inimigas      |
 
 ## Como jogar
 

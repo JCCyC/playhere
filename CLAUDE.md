@@ -37,8 +37,11 @@ locais, dados pessoais nem notas internas.
 
 ## Adicionar ou atualizar uma ROM
 
-1. Copie a ROM final do jogo para a raiz do repositório. Se o jogo tem versões
-   licenciadas, use a **freeware** ("THIS GAME IS FREEWARE"), nunca a "PLAYTEST COPY".
+1. Copie a ROM final do jogo para a raiz do repositório. Se o jogo tem linhas de
+   licença (Skyfighter, Terra Front), publique uma ROM licenciada só para cá, com o
+   `licenserom.py` do jogo:
+   `licenserom.py arquivo.rom "ONLINE GAMING ROM" "DO NOT DISTRIBUTE" >saida.rom`.
+   Nunca a "PLAYTEST COPY".
 2. Confira a versão: nos jogos daqui, a ROM começa com `AB` e os bytes em `0010h` são
    maior, menor e patch. `xxd -s 16 -l 3 arquivo.rom` → `01 02 04` = 1.2.4.
 3. Jogo novo: acrescente o `<li>` no `index.html`, no mesmo formato dos existentes:
