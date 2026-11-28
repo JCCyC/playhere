@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogue aqui: jogos de MSX</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  li { margin: .5rem 0; }
+</style>
+</head>
+<body>
+<h1>Jogue aqui</h1>
+<p>Jogos de MSX para jogar no navegador, no <a href="https://webmsx.org/">WebMSX</a>.</p>
+<ul>
+  <li><a data-rom="pvrale.rom" data-machine="MSX1A" href="#">Palavrale</a>: Wordle em português do Brasil.</li>
+</ul>
+<script>
+  // Monta o link do WebMSX a partir do endereço desta página, para não fixar o domínio.
+  for (const a of document.querySelectorAll("a[data-rom]")) {
+    const rom = new URL(a.dataset.rom, location.href).href;
+    a.href = "https://webmsx.org/?M=" + a.dataset.machine +
+      "&P=RAMNORMAL,NODISK&ROM=" + encodeURIComponent(rom) + "&ROM_FORMAT=Normal";
+  }
+</script>
+</body>
+</html>
