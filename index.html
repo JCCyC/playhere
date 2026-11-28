@@ -110,17 +110,30 @@
   .jogar:hover, .jogar:focus-visible { transform: translateY(-2px); box-shadow: 0 0 18px 2px #5ce1e680; }
   footer { text-align: center; color: var(--suave); padding-top: 2.5rem; padding-bottom: 3rem; font-size: .95rem; }
   .agradecimento { font-style: italic; }
-  /* Seletor de idioma, discreto, no canto superior direito */
-  .idiomas {
-    position: absolute; top: .75rem; right: 1rem;
-    font-size: .8rem; font-family: ui-monospace, "Courier New", monospace;
+  /* Seletor de idioma: menu com bandeiras, discreto, no canto superior direito */
+  .idiomas { position: absolute; top: .75rem; right: 1rem; z-index: 10; }
+  .idiomas svg { display: block; width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 0 0 1px #0006; }
+  .idiomas > button {
+    display: flex; align-items: center; gap: .3rem;
+    background: none; border: 1px solid transparent; border-radius: 6px;
+    color: var(--suave); padding: .25rem .4rem; cursor: pointer; opacity: .75;
   }
-  .idiomas button {
-    background: none; border: 1px solid transparent; border-radius: 4px;
-    color: var(--suave); font: inherit; padding: .1rem .35rem; cursor: pointer; opacity: .7;
+  .idiomas > button::after { content: "▾"; font-size: .7rem; }
+  .idiomas > button:hover, .idiomas > button:focus-visible,
+  .idiomas > button[aria-expanded="true"] { opacity: 1; border-color: var(--borda); }
+  .idiomas ul {
+    position: absolute; right: 0; top: calc(100% + .25rem);
+    margin: 0; padding: .25rem; list-style: none;
+    background: var(--cartao); border: 1px solid var(--borda); border-radius: 8px;
+    box-shadow: 0 8px 20px #0009;
   }
-  .idiomas button:hover, .idiomas button:focus-visible { opacity: 1; }
-  .idiomas button[aria-pressed="true"] { border-color: var(--borda); color: var(--texto); opacity: 1; }
+  .idiomas li {
+    display: flex; align-items: center; gap: .5rem; white-space: nowrap;
+    padding: .35rem .6rem; border-radius: 5px; cursor: pointer;
+    font-size: .85rem; color: var(--suave);
+  }
+  .idiomas li:hover, .idiomas li:focus-visible { background: #ffffff14; color: var(--texto); outline: none; }
+  .idiomas li[aria-selected="true"] { color: var(--texto); }
   @media (max-width: 34rem) {
     .telas { grid-template-columns: 1fr; }
   }
@@ -128,7 +141,25 @@
 </head>
 <body>
 <nav class="idiomas" aria-label="Idioma / Language">
-  <button type="button" data-lang="pt" lang="pt-BR">PT</button><button type="button" data-lang="en" lang="en">EN</button>
+  <button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma / Language"></button>
+  <ul role="listbox" hidden>
+    <li role="option" tabindex="-1" data-lang="pt" lang="pt-BR">
+      <svg viewBox="0 0 30 20" aria-hidden="true"><!-- Bandeira do Brasil (simplificada) -->
+        <rect width="30" height="20" fill="#009c3b"/>
+        <path d="M15 2.2 27.4 10 15 17.8 2.6 10z" fill="#ffdf00"/>
+        <circle cx="15" cy="10" r="4.6" fill="#002776"/>
+        <path d="M10.6 8.9q4.6-1 8.8 1.6" stroke="#fff" stroke-width=".8" fill="none"/>
+      </svg>Português</li>
+    <li role="option" tabindex="-1" data-lang="en" lang="en-GB">
+      <svg viewBox="0 0 60 30" aria-hidden="true"><!-- Bandeira do Reino Unido -->
+        <clipPath id="uk-t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath>
+        <rect width="60" height="30" fill="#012169"/>
+        <path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/>
+        <path d="M0 0l60 30m0-30L0 30" clip-path="url(#uk-t)" stroke="#c8102e" stroke-width="4"/>
+        <path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/>
+        <path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/>
+      </svg>English</li>
+  </ul>
 </nav>
 <header>
   <h1 data-t="titulo"></h1>
@@ -260,19 +291,47 @@
   }
 
   function aplicarIdioma(idioma) {
-    document.documentElement.lang = idioma === "pt" ? "pt-BR" : "en";
+    document.documentElement.lang = idioma === "pt" ? "pt-BR" : "en-GB";
     document.title = TEXTOS.pagina[idioma];
     for (const el of document.querySelectorAll("[data-t]")) el.innerHTML = TEXTOS[el.dataset.t][idioma];
     for (const el of document.querySelectorAll("[data-t-alt]")) el.alt = TEXTOS[el.dataset.tAlt][idioma];
-    for (const b of document.querySelectorAll(".idiomas button")) b.setAttribute("aria-pressed", b.dataset.lang === idioma);
+    for (const op of opcoes) {
+      const sel = op.dataset.lang === idioma;
+      op.setAttribute("aria-selected", sel);
+      if (sel) botao.innerHTML = op.querySelector("svg").outerHTML;
+    }
   }
 
-  for (const b of document.querySelectorAll(".idiomas button")) {
-    b.addEventListener("click", () => {
-      try { localStorage.setItem("idioma", b.dataset.lang); } catch (e) {}
-      aplicarIdioma(b.dataset.lang);
-    });
+  // Menu de idiomas: abre no clique; fecha ao escolher, com Esc ou clicando fora.
+  const menu = document.querySelector(".idiomas");
+  const botao = menu.querySelector("button");
+  const lista = menu.querySelector("ul");
+  const opcoes = [...lista.querySelectorAll("li")];
+
+  function abrir(aberto) {
+    lista.hidden = !aberto;
+    botao.setAttribute("aria-expanded", aberto);
+    if (aberto) (lista.querySelector('[aria-selected="true"]') || opcoes[0]).focus();
   }
+  function escolher(op) {
+    try { localStorage.setItem("idioma", op.dataset.lang); } catch (e) {}
+    aplicarIdioma(op.dataset.lang);
+    abrir(false);
+    botao.focus();
+  }
+  botao.addEventListener("click", () => abrir(lista.hidden));
+  for (const op of opcoes) op.addEventListener("click", () => escolher(op));
+  lista.addEventListener("keydown", e => {
+    const i = opcoes.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") opcoes[(i + 1) % opcoes.length].focus();
+    else if (e.key === "ArrowUp") opcoes[(i - 1 + opcoes.length) % opcoes.length].focus();
+    else if (e.key === "Enter" || e.key === " ") { if (i >= 0) escolher(opcoes[i]); }
+    else if (e.key === "Escape") { abrir(false); botao.focus(); }
+    else return;
+    e.preventDefault();
+  });
+  document.addEventListener("click", e => { if (!menu.contains(e.target)) abrir(false); });
+
   aplicarIdioma(idiomaInicial());
 </script>
 </body>

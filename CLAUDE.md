@@ -23,11 +23,15 @@ locais, dados pessoais nem notas internas.
 
 ## index.html
 
-- Página bilíngue (pt-BR e inglês), uma lista `<ul>` com um `<li>` por jogo.
+- Página bilíngue, uma lista `<ul>` com um `<li>` por jogo. O português é sempre o
+  do Brasil (`pt-BR`: "tela", não "ecrã"; gerúndio "jogando") e o inglês sempre o
+  britânico (`en-GB`: "colour", "-ise", "programme"...). Ao mexer em qualquer texto,
+  confira as duas versões nesse sentido.
 - Os textos ficam todos no objeto `TEXTOS`, no `<script>` no fim do `index.html`,
   cada chave com `pt` e `en`. No HTML os elementos levam só `data-t="chave"`
   (conteúdo, pode ter HTML) ou `data-t-alt="chave"` (alt de imagem), e ficam vazios.
-  O idioma é o do seletor PT/EN (guardado em `localStorage`); senão português se o
+  O idioma é o escolhido no menu de bandeiras (Brasil / Reino Unido, SVG embutido,
+  no canto superior direito; guardado em `localStorage`); senão português se o
   navegador preferir `pt*`, inglês nos outros casos.
 - Cada link tem `data-rom` (arquivo, relativo à página) e `data-machine` (máquina do
   WebMSX). Um script monta o `href` a partir de `location.href`, então nenhum domínio
