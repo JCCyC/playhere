@@ -110,59 +110,170 @@
   .jogar:hover, .jogar:focus-visible { transform: translateY(-2px); box-shadow: 0 0 18px 2px #5ce1e680; }
   footer { text-align: center; color: var(--suave); padding-top: 2.5rem; padding-bottom: 3rem; font-size: .95rem; }
   .agradecimento { font-style: italic; }
+  /* Seletor de idioma, discreto, no canto superior direito */
+  .idiomas {
+    position: absolute; top: .75rem; right: 1rem;
+    font-size: .8rem; font-family: ui-monospace, "Courier New", monospace;
+  }
+  .idiomas button {
+    background: none; border: 1px solid transparent; border-radius: 4px;
+    color: var(--suave); font: inherit; padding: .1rem .35rem; cursor: pointer; opacity: .7;
+  }
+  .idiomas button:hover, .idiomas button:focus-visible { opacity: 1; }
+  .idiomas button[aria-pressed="true"] { border-color: var(--borda); color: var(--texto); opacity: 1; }
   @media (max-width: 34rem) {
     .telas { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
+<nav class="idiomas" aria-label="Idioma / Language">
+  <button type="button" data-lang="pt" lang="pt-BR">PT</button><button type="button" data-lang="en" lang="en">EN</button>
+</nav>
 <header>
-  <h1>Jogue aqui</h1>
-  <p class="subtitulo">Jogos de MSX para jogar no navegador, no <a href="https://webmsx.org/">WebMSX</a>. Sem instalar nada.</p>
-  <p class="autor">Jogos criados por <strong>JCCyC</strong></p>
+  <h1 data-t="titulo"></h1>
+  <p class="subtitulo" data-t="subtitulo"></p>
+  <p class="autor" data-t="autor"></p>
 </header>
 <main>
 <ul class="jogos">
   <li class="jogo">
     <h2>Palavrale <span class="maquina">MSX1</span></h2>
-    <p>Wordle em português do Brasil.</p>
+    <p data-t="pvrale"></p>
     <div class="telas">
-      <figure><img src="img/pvrale-titulo.png" width="256" height="192" alt="Tela-título do Palavrale" loading="lazy"><figcaption>Tela-título</figcaption></figure>
-      <figure><img src="img/pvrale-jogo.png" width="256" height="192" alt="Palavrale durante o jogo" loading="lazy"><figcaption>Jogando</figcaption></figure>
+      <figure><img src="img/pvrale-titulo.png" width="256" height="192" data-t-alt="pvrale.alt.titulo" loading="lazy"><figcaption data-t="legenda.titulo"></figcaption></figure>
+      <figure><img src="img/pvrale-jogo.png" width="256" height="192" data-t-alt="pvrale.alt.jogo" loading="lazy"><figcaption data-t="legenda.jogo"></figcaption></figure>
     </div>
-    <a class="jogar" data-rom="pvrale.rom" data-machine="MSX1A" href="#">▶ Jogar</a>
+    <a class="jogar" data-rom="pvrale.rom" data-machine="MSX1A" href="#" data-t="jogar"></a>
   </li>
   <li class="jogo">
     <h2>Skyfighter <span class="maquina">MSX1</span></h2>
-    <p>Duelo de naves entre asteroides, para dois jogadores ou contra o computador.</p>
+    <p data-t="skyfight"></p>
     <div class="telas">
-      <figure><img src="img/skyfight-titulo.png" width="256" height="192" alt="Tela-título do Skyfighter" loading="lazy"><figcaption>Tela-título</figcaption></figure>
-      <figure><img src="img/skyfight-jogo.png" width="256" height="192" alt="Skyfighter durante o jogo" loading="lazy"><figcaption>Jogando</figcaption></figure>
+      <figure><img src="img/skyfight-titulo.png" width="256" height="192" data-t-alt="skyfight.alt.titulo" loading="lazy"><figcaption data-t="legenda.titulo"></figcaption></figure>
+      <figure><img src="img/skyfight-jogo.png" width="256" height="192" data-t-alt="skyfight.alt.jogo" loading="lazy"><figcaption data-t="legenda.jogo"></figcaption></figure>
     </div>
-    <a class="jogar" data-rom="skyfight.rom" data-machine="MSX1A" href="#">▶ Jogar</a>
+    <a class="jogar" data-rom="skyfight.rom" data-machine="MSX1A" href="#" data-t="jogar"></a>
   </li>
   <li class="jogo">
     <h2>Terra Front <span class="maquina">MSX1</span></h2>
-    <p>Tiro espacial contra ondas de naves inimigas.</p>
+    <p data-t="terrafnt"></p>
     <div class="telas">
-      <figure><img src="img/terrafnt-titulo.png" width="256" height="192" alt="Tela-título do Terra Front" loading="lazy"><figcaption>Tela-título</figcaption></figure>
-      <figure><img src="img/terrafnt-jogo.png" width="256" height="192" alt="Terra Front durante o jogo" loading="lazy"><figcaption>Jogando</figcaption></figure>
+      <figure><img src="img/terrafnt-titulo.png" width="256" height="192" data-t-alt="terrafnt.alt.titulo" loading="lazy"><figcaption data-t="legenda.titulo"></figcaption></figure>
+      <figure><img src="img/terrafnt-jogo.png" width="256" height="192" data-t-alt="terrafnt.alt.jogo" loading="lazy"><figcaption data-t="legenda.jogo"></figcaption></figure>
     </div>
-    <a class="jogar" data-rom="terrafnt.rom" data-machine="MSX1A" href="#">▶ Jogar</a>
+    <a class="jogar" data-rom="terrafnt.rom" data-machine="MSX1A" href="#" data-t="jogar"></a>
   </li>
 </ul>
 </main>
 <footer>
-  <p>Todos os jogos desta página são de autoria de <strong>JCCyC</strong>.</p>
-  <p class="agradecimento">(Obrigado a <strong>Alessander Goulart</strong> pela dica de como usar o GitHub Pages)</p>
+  <p data-t="rodape"></p>
+  <p class="agradecimento" data-t="agradecimento"></p>
 </footer>
 <script>
+  // ==================== TEXTOS DA PÁGINA ====================
+  // Cada chave tem a versão em português (pt) e em inglês (en).
+  // Pode usar HTML (<a>, <strong>...). A chave é a que aparece em
+  // data-t="..." (conteúdo) ou data-t-alt="..." (texto alternativo da imagem).
+  const TEXTOS = {
+    "pagina": {
+      pt: "Jogue aqui: jogos de MSX",
+      en: "Play here: MSX games" },
+    "titulo": {
+      pt: "Jogue aqui",
+      en: "Play here" },
+    "subtitulo": {
+      pt: 'Jogos de MSX para jogar no navegador, no <a href="https://webmsx.org/">WebMSX</a>. Sem instalar nada.',
+      en: 'MSX games to play in your browser, on <a href="https://webmsx.org/">WebMSX</a>. Nothing to install.' },
+    "autor": {
+      pt: "Jogos criados por <strong>JCCyC</strong>",
+      en: "Games created by <strong>JCCyC</strong>" },
+    "legenda.titulo": {
+      pt: "Tela-título",
+      en: "Title screen" },
+    "legenda.jogo": {
+      pt: "Jogando",
+      en: "Gameplay" },
+    "jogar": {
+      pt: "▶ Jogar",
+      en: "▶ Play" },
+
+    // Palavrale
+    "pvrale": {
+      pt: "Wordle em português do Brasil.",
+      en: "Wordle in Brazilian Portuguese." },
+    "pvrale.alt.titulo": {
+      pt: "Tela-título do Palavrale",
+      en: "Palavrale title screen" },
+    "pvrale.alt.jogo": {
+      pt: "Palavrale durante o jogo",
+      en: "Palavrale gameplay" },
+
+    // Skyfighter
+    "skyfight": {
+      pt: "Duelo de naves entre asteroides, para dois jogadores ou contra o computador.",
+      en: "A spaceship duel among asteroids, for two players or against the computer." },
+    "skyfight.alt.titulo": {
+      pt: "Tela-título do Skyfighter",
+      en: "Skyfighter title screen" },
+    "skyfight.alt.jogo": {
+      pt: "Skyfighter durante o jogo",
+      en: "Skyfighter gameplay" },
+
+    // Terra Front
+    "terrafnt": {
+      pt: "Tiro espacial contra ondas de naves inimigas.",
+      en: "A space shooter against waves of enemy ships." },
+    "terrafnt.alt.titulo": {
+      pt: "Tela-título do Terra Front",
+      en: "Terra Front title screen" },
+    "terrafnt.alt.jogo": {
+      pt: "Terra Front durante o jogo",
+      en: "Terra Front gameplay" },
+
+    // Rodapé
+    "rodape": {
+      pt: "Todos os jogos desta página são de autoria de <strong>JCCyC</strong>.",
+      en: "All games on this page were written by <strong>JCCyC</strong>." },
+    "agradecimento": {
+      pt: "(Obrigado a <strong>Alessander Goulart</strong> pela dica de como usar o GitHub Pages)",
+      en: "(Thanks to <strong>Alessander Goulart</strong> for the tip on how to use GitHub Pages)" },
+  };
+  // ================== FIM DOS TEXTOS ========================
+
   // Monta o link do WebMSX a partir do endereço desta página, para não fixar o domínio.
   for (const a of document.querySelectorAll("a[data-rom]")) {
     const rom = new URL(a.dataset.rom, location.href).href;
     a.href = "https://webmsx.org/?M=" + a.dataset.machine +
       "&P=RAMNORMAL,NODISK&ROM=" + encodeURIComponent(rom) + "&ROM_FORMAT=Normal";
   }
+
+  // Idioma: o escolhido no seletor (guardado no navegador); senão, português se o
+  // navegador preferir português, e inglês nos outros casos.
+  function idiomaInicial() {
+    try {
+      const salvo = localStorage.getItem("idioma");
+      if (salvo === "pt" || salvo === "en") return salvo;
+    } catch (e) {}
+    const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    return prefs.some(l => /^pt\b/i.test(l)) ? "pt" : "en";
+  }
+
+  function aplicarIdioma(idioma) {
+    document.documentElement.lang = idioma === "pt" ? "pt-BR" : "en";
+    document.title = TEXTOS.pagina[idioma];
+    for (const el of document.querySelectorAll("[data-t]")) el.innerHTML = TEXTOS[el.dataset.t][idioma];
+    for (const el of document.querySelectorAll("[data-t-alt]")) el.alt = TEXTOS[el.dataset.tAlt][idioma];
+    for (const b of document.querySelectorAll(".idiomas button")) b.setAttribute("aria-pressed", b.dataset.lang === idioma);
+  }
+
+  for (const b of document.querySelectorAll(".idiomas button")) {
+    b.addEventListener("click", () => {
+      try { localStorage.setItem("idioma", b.dataset.lang); } catch (e) {}
+      aplicarIdioma(b.dataset.lang);
+    });
+  }
+  aplicarIdioma(idiomaInicial());
 </script>
 </body>
 </html>

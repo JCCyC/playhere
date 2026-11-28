@@ -23,7 +23,12 @@ locais, dados pessoais nem notas internas.
 
 ## index.html
 
-- Página em pt-BR, uma lista `<ul>` com um `<li>` por jogo.
+- Página bilíngue (pt-BR e inglês), uma lista `<ul>` com um `<li>` por jogo.
+- Os textos ficam todos no objeto `TEXTOS`, no `<script>` no fim do `index.html`,
+  cada chave com `pt` e `en`. No HTML os elementos levam só `data-t="chave"`
+  (conteúdo, pode ter HTML) ou `data-t-alt="chave"` (alt de imagem), e ficam vazios.
+  O idioma é o do seletor PT/EN (guardado em `localStorage`); senão português se o
+  navegador preferir `pt*`, inglês nos outros casos.
 - Cada link tem `data-rom` (arquivo, relativo à página) e `data-machine` (máquina do
   WebMSX). Um script monta o `href` a partir de `location.href`, então nenhum domínio
   ou usuário fica fixo no HTML. Mantenha assim.
@@ -58,7 +63,8 @@ Sem Xvfb não há renderizador; rode o openMSX com `xvfb-run -a`.
 2. Confira a versão: nos jogos daqui, a ROM começa com `AB` e os bytes em `0010h` são
    maior, menor e patch. `xxd -s 16 -l 3 arquivo.rom` → `01 02 04` = 1.2.4.
 3. Jogo novo: acrescente o `<li class="jogo">` no `index.html`, copiando um dos
-   existentes, e os dois screenshots em `img/`.
+   existentes, as chaves `<rom>`, `<rom>.alt.titulo` e `<rom>.alt.jogo` em `TEXTOS`
+   (pt e en) e os dois screenshots em `img/`.
 4. Não renomeie ROMs já publicadas: os links do WebMSX podem ter sido compartilhados.
 5. Atualize a tabela de jogos do `README.md`.
 6. Commit com a versão na mensagem (por exemplo "Palavrale 1.2.5").
