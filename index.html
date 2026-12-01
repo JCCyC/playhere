@@ -63,9 +63,13 @@
   .pix figcaption { font-size: .8rem; margin-top: .4rem; opacity: .85; }
   html[lang="pt-BR"] .autor { text-align: left; }
   html:not([lang="pt-BR"]) .pix { display: none; }
+  .abaixo { display: none; }
   @media (max-width: 40rem) {
     .intro { flex-direction: column; gap: .75rem; }
     html[lang="pt-BR"] .autor { text-align: center; }
+    .pix { width: 40vw; }
+    .ao-lado { display: none; }
+    .abaixo { display: inline; }
   }
   .autor strong {
     font-size: 1.3rem;
@@ -256,7 +260,7 @@
       en: "MSX Games, by JCCyC" },
     "webmsx": {
       pt: '<p>Para jogar direto no navegador, graças ao fantástico <a href="https://webmsx.org/">WebMSX</a>. Ou então baixe para jogar no seu próprio emulador ou no seu MSX legítimo.</p>' +
-          '<p>Se você gostou de algum deles, sugiro uma contribuição pelo pix ao lado. Qualquer valor que você achar justo!</p>',
+          '<p>Se você gostou de algum deles, sugiro uma contribuição pelo pix <span class="ao-lado">ao lado</span><span class="abaixo">abaixo</span>. Qualquer valor que você achar justo!</p>',
       en: '<p>To play straight in your browser, thanks to the fantastic <a href="https://webmsx.org/">WebMSX</a>. Or download them to play on your own emulator or on a real MSX.</p>' },
     "pix.alt": {
       pt: "QR code do Pix para contribuições",
