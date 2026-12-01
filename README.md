@@ -9,16 +9,17 @@ roda no navegador. O WebMSX baixa a ROM deste site e a carrega como um cartucho.
 
 ## Jogos
 
-| Jogo        | Máquina | Arquivo        | Descrição                                         |
-|-------------|---------|----------------|---------------------------------------------------|
-| Terra Front | MSX1    | `terrafnt.rom` | Tiro espacial contra ondas de naves inimigas      |
-| Palavrale   | MSX1    | `pvrale.rom`   | Jogo de adivinhação de palavras em português do Brasil |
-| Skyfighter  | MSX1    | `skyfight.rom` | Duelo de naves entre asteroides, 1 ou 2 jogadores |
+| Jogo        | Máquina | Arquivo        | Download                      | Descrição                                         |
+|-------------|---------|----------------|-------------------------------|---------------------------------------------------|
+| Terra Front | MSX1    | `terrafnt.rom` | `terrafnt_1_0_7_freeware.zip` | Tiro espacial contra ondas de naves inimigas      |
+| Palavrale   | MSX1    | `pvrale.rom`   | `pvrale_1_2_4.zip`            | Jogo de adivinhação de palavras em português do Brasil |
+| Skyfighter  | MSX1    | `skyfight.rom` | `skyfight_2_0_1_freeware.zip` | Duelo de naves entre asteroides, 1 ou 2 jogadores |
 
 ## Como jogar
 
-Abra a página do site e clique em "Jogar" no jogo escolhido. A ROM também pode ser baixada e usada
-em outro emulador (como o openMSX) ou num cartucho flash em um MSX de verdade.
+Abra a página do site e clique em "Jogar" no jogo escolhido. O botão "Baixar" traz um zip com o
+jogo em ROM, em BIN e em disquete (DSK), mais o manual, para usar em outro emulador (como o
+openMSX) ou num MSX de verdade.
 
 ## Como funciona
 

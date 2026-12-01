@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Este repositório é **público**. Ele é publicado pelo GitHub Pages e só deve conter
-a página (`index.html`), as ROMs e os screenshots dos jogos (`img/`). Não ponha aqui código-fonte dos jogos, caminhos
+a página (`index.html`), as ROMs, os zips para download e os screenshots dos jogos (`img/`). Não ponha aqui código-fonte dos jogos, caminhos
 locais, dados pessoais nem notas internas.
 
 ## Como funciona
@@ -46,7 +46,8 @@ locais, dados pessoais nem notas internas.
 
 - Cada jogo é um `<li class="jogo">` com título, máquina, descrição, dois screenshots
   (`img/<rom>-titulo.png` e `img/<rom>-jogo.png`, 256×192, a área ativa da tela do
-  MSX, sem borda) e o botão "Jogar" (`<a class="jogar" data-rom=... data-machine=...>`).
+  MSX, sem borda), o botão "Jogar" (`<a class="jogar" data-rom=... data-machine=...>`) e, ao lado, o botão
+  "Baixar" (`<a class="baixar" href="<zip>" download>`), os dois dentro de `<div class="botoes">`.
   O CSS amplia as imagens com `image-rendering: pixelated`.
 - O autor dos jogos é JCCyC; a página diz isso no cabeçalho e no rodapé.
 
@@ -70,8 +71,12 @@ Sem Xvfb não há renderizador; rode o openMSX com `xvfb-run -a`.
    existentes, as chaves `<rom>`, `<rom>.alt.titulo` e `<rom>.alt.jogo` em `TEXTOS`
    (pt e en) e os dois screenshots em `img/`.
 4. Não renomeie ROMs já publicadas: os links do WebMSX podem ter sido compartilhados.
-5. Atualize a tabela de jogos do `README.md`.
-6. Commit com a versão na mensagem (por exemplo "Palavrale 1.2.5").
+5. Zip para download, na raiz, com o nome que o Makefile do jogo gera:
+   Palavrale → `make zip` (`pvrale_X_Y_Z.zip`); Skyfighter e Terra Front →
+   `make freeware` (`<rom>_X_Y_Z_freeware.zip`). Ao trocar de versão, apague o zip
+   antigo (`git rm`) e troque o `href` do botão "Baixar".
+6. Atualize a tabela de jogos do `README.md`.
+7. Commit com a versão na mensagem (por exemplo "Palavrale 1.2.5").
 
 Depois do push, confira o CORS da ROM publicada com
 `curl -sI https://<usuário>.github.io/playhere/arquivo.rom | grep -i access-control`

@@ -107,6 +107,20 @@
     transition: transform .1s, box-shadow .2s;
   }
   .jogar:hover, .jogar:focus-visible { transform: translateY(-2px); box-shadow: 0 0 18px 2px #5ce1e680; }
+  .botoes { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .baixar {
+    display: inline-block;
+    padding: calc(.65rem - 2px) calc(1.6rem - 2px);
+    border-radius: 8px;
+    border: 2px solid var(--ciano);
+    color: var(--ciano);
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    transition: transform .1s, box-shadow .2s;
+  }
+  .baixar:hover, .baixar:focus-visible { transform: translateY(-2px); box-shadow: 0 0 18px 2px #5ce1e680; }
   footer { text-align: center; color: var(--suave); padding-top: 2.5rem; padding-bottom: 3rem; font-size: .95rem; }
   .agradecimento { font-style: italic; }
   /* Seletor de idioma: menu com bandeiras, discreto, no canto superior direito */
@@ -173,7 +187,10 @@
       <figure><img src="img/terrafnt-titulo.png" width="256" height="192" data-t-alt="terrafnt.alt.titulo" loading="lazy"><figcaption data-t="legenda.titulo"></figcaption></figure>
       <figure><img src="img/terrafnt-jogo.png" width="256" height="192" data-t-alt="terrafnt.alt.jogo" loading="lazy"><figcaption data-t="legenda.jogo"></figcaption></figure>
     </div>
-    <a class="jogar" data-rom="terrafnt.rom" data-machine="MSX1A" href="#" data-t="jogar"></a>
+    <div class="botoes">
+      <a class="jogar" data-rom="terrafnt.rom" data-machine="MSX1A" href="#" data-t="jogar"></a>
+      <a class="baixar" href="terrafnt_1_0_7_freeware.zip" download data-t="baixar"></a>
+    </div>
   </li>
   <li class="jogo">
     <h2>Palavrale <span class="maquina">MSX1</span></h2>
@@ -182,7 +199,10 @@
       <figure><img src="img/pvrale-titulo.png" width="256" height="192" data-t-alt="pvrale.alt.titulo" loading="lazy"><figcaption data-t="legenda.titulo"></figcaption></figure>
       <figure><img src="img/pvrale-jogo.png" width="256" height="192" data-t-alt="pvrale.alt.jogo" loading="lazy"><figcaption data-t="legenda.jogo"></figcaption></figure>
     </div>
-    <a class="jogar" data-rom="pvrale.rom" data-machine="MSX1A" href="#" data-t="jogar"></a>
+    <div class="botoes">
+      <a class="jogar" data-rom="pvrale.rom" data-machine="MSX1A" href="#" data-t="jogar"></a>
+      <a class="baixar" href="pvrale_1_2_4.zip" download data-t="baixar"></a>
+    </div>
   </li>
   <li class="jogo">
     <h2>Skyfighter <span class="maquina">MSX1</span></h2>
@@ -191,7 +211,10 @@
       <figure><img src="img/skyfight-titulo.png" width="256" height="192" data-t-alt="skyfight.alt.titulo" loading="lazy"><figcaption data-t="legenda.titulo"></figcaption></figure>
       <figure><img src="img/skyfight-jogo.png" width="256" height="192" data-t-alt="skyfight.alt.jogo" loading="lazy"><figcaption data-t="legenda.jogo"></figcaption></figure>
     </div>
-    <a class="jogar" data-rom="skyfight.rom" data-machine="MSX1A" href="#" data-t="jogar"></a>
+    <div class="botoes">
+      <a class="jogar" data-rom="skyfight.rom" data-machine="MSX1A" href="#" data-t="jogar"></a>
+      <a class="baixar" href="skyfight_2_0_1_freeware.zip" download data-t="baixar"></a>
+    </div>
   </li>
 </ul>
 </main>
@@ -223,6 +246,9 @@
     "jogar": {
       pt: "▶ Jogar",
       en: "▶ Play" },
+    "baixar": {
+      pt: "⬇ Baixar",
+      en: "⬇ Download" },
 
     // Palavrale
     "pvrale": {
