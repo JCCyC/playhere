@@ -38,6 +38,12 @@ dados pessoais nem notas internas. Os caminhos relativos dos repositórios dos j
 - Cada link tem `data-rom` (arquivo, relativo à página) e `data-machine` (máquina do
   WebMSX). Um script monta o `href` a partir de `location.href`, então nenhum domínio
   ou usuário fica fixo no HTML. Mantenha assim.
+- Exceção: as meta tags Open Graph no `<head>` (miniatura do link no Facebook,
+  WhatsApp etc.) têm a URL absoluta da página e da imagem, porque os robôs das redes
+  sociais não executam JavaScript. A imagem é `img/og-terrafnt.png`, 1200×630, feita
+  da tela-título do Terra Front ampliada 3× e centralizada no preto do MSX:
+  `convert img/terrafnt-titulo.png -filter point -resize 300% -background "srgb(0,4,0)" -gravity center -extent 1200x630 img/og-terrafnt.png`.
+  Se `img/terrafnt-titulo.png` mudar, gere-a de novo.
 - URL gerada:
   `https://webmsx.org/?M=<máquina>&P=RAMNORMAL,NODISK&ROM=<URL codificada>&ROM_FORMAT=Normal`
   - `M`: `MSX1A` para jogos de MSX1; `MSX2A` (ou `MSX2PA` para MSX2+) para os outros.
