@@ -1,8 +1,10 @@
 # CLAUDE.md
 
 Este repositório é **público**. Ele é publicado pelo GitHub Pages e só deve conter
-a página (`index.html`), as ROMs, os zips para download e os screenshots dos jogos (`img/`). Não ponha aqui código-fonte dos jogos, caminhos
-locais, dados pessoais nem notas internas.
+a página (`index.html`), as ROMs, os zips para download e os screenshots dos jogos
+(`img/`). Não ponha aqui código-fonte dos jogos, caminhos absolutos da máquina local,
+dados pessoais nem notas internas. Os caminhos relativos dos repositórios dos jogos
+(`../msx/...`, na última seção) são a exceção: fazem parte do roteiro.
 
 ## Como funciona
 
@@ -81,3 +83,44 @@ Sem Xvfb não há renderizador; rode o openMSX com `xvfb-run -a`.
 Depois do push, confira o CORS da ROM publicada com
 `curl -sI https://<usuário>.github.io/playhere/arquivo.rom | grep -i access-control`
 ou abra o jogo pela página: se ele carregar no WebMSX, o CORS está funcionando.
+
+## "Atualize as versões dos jogos"
+
+Quando o dono disser "atualize as versões dos jogos" (ou algo equivalente), faça o
+roteiro inteiro sem pedir confirmação a cada passo, inclusive o commit (nunca o push).
+
+Os repositórios dos jogos **têm de estar** nestes caminhos, relativos à raiz deste
+repositório; o roteiro depende disso. Se algum não estiver lá, pare e avise, sem
+procurar em outro lugar:
+
+| Jogo        | Repositório        | ROM (no repositório) | ROM aqui       | Zip                          |
+|-------------|--------------------|----------------------|----------------|------------------------------|
+| Palavrale   | `../msx/palavrale`  | `build/pvrale.rom`   | `pvrale.rom`   | `make zip` → `pvrale_X_Y_Z.zip` |
+| Skyfighter  | `../msx/skyfighter` | `skyfight.rom`       | `skyfight.rom` | `make freeware` → `skyfight_X_Y_Z_freeware.zip` |
+| Terra Front | `../msx/terrafront` | `terrafnt.rom`       | `terrafnt.rom` | `make freeware` → `terrafnt_X_Y_Z_freeware.zip` |
+
+Só esses três. Nenhum outro jogo de `../msx/` entra aqui sem o dono pedir.
+
+Para cada jogo:
+
+1. `git status --short` no repositório do jogo. Se houver mudanças sem commit, pare e
+   pergunte sobre esse jogo: o que se publica tem de bater com o código registrado.
+2. `make` no repositório do jogo e leia a versão da ROM (`xxd -s 16 -l 3`).
+3. ROM do site:
+   - Palavrale: copie `build/pvrale.rom` para `pvrale.rom` como está.
+   - Skyfighter e Terra Front: rode no repositório do jogo
+     `<python> licenserom.py <rom> "ONLINE GAMING ROM" "DO NOT DISTRIBUTE" >../../playhere/<rom>`,
+     com o mesmo Python que o `Makefile` do jogo usa (variável `PYTHON`, ou
+     `python3` se não houver). Nunca a "PLAYTEST COPY".
+   - Confira a versão da ROM copiada para cá.
+4. Zip: rode o alvo da tabela (`make zip` ou `make freeware`).
+5. Se a versão mudou: `git rm` do zip antigo, copie o novo para a raiz, troque o `href`
+   do botão "Baixar" desse jogo no `index.html` e a linha dele no `README.md`.
+6. Se a versão não mudou e a ROM é idêntica à publicada (`cmp`), deixe o jogo como
+   está e diga isso no relatório.
+7. Tire de novo o screenshot da tela-título (ver *Screenshots*) e só substitua
+   `img/<rom>-titulo.png` se ele mudou. O de jogo fica, a menos que o dono peça.
+
+No fim, um único commit com as versões na mensagem (por exemplo
+"Terra Front 1.0.8, Skyfighter 2.0.2") e um relatório do que mudou em cada jogo.
+Pare também se algum build falhar.
