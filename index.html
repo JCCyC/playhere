@@ -53,7 +53,18 @@
     -webkit-background-clip: text; background-clip: text;
     color: transparent;
   }
-  .autor { margin: 1rem 0 0; font-size: 1.15rem; }
+  .intro { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 1rem; }
+  .autor { font-size: 1.15rem; }
+  .autor p { margin: .5rem 0; }
+  /* QR code do Pix: só na página em português */
+  .autor { flex: 1; }
+  .pix { flex: none; width: 25%; height: auto; border-radius: 6px; }
+  html[lang="pt-BR"] .autor { text-align: left; }
+  html:not([lang="pt-BR"]) .pix { display: none; }
+  @media (max-width: 40rem) {
+    .intro { flex-direction: column; gap: .75rem; }
+    html[lang="pt-BR"] .autor { text-align: center; }
+  }
   .autor strong {
     font-size: 1.3rem;
     font-family: ui-monospace, "Courier New", monospace;
@@ -176,7 +187,10 @@
 </nav>
 <header>
   <h1 data-t="titulo"></h1>
-  <p class="autor" data-t="webmsx"></p>
+  <div class="intro">
+    <div class="autor" data-t="webmsx"></div>
+    <img class="pix" src="img/pix-jccyc.png" width="140" height="140" data-t-alt="pix.alt">
+  </div>
 </header>
 <main>
 <ul class="jogos">
@@ -235,8 +249,12 @@
       pt: "Jogos de MSX, por JCCyC",
       en: "MSX Games, by JCCyC" },
     "webmsx": {
-      pt: 'Para jogar direto no navegador, graças ao fantástico <a href="https://webmsx.org/">WebMSX</a>. Ou então baixe para jogar no seu próprio emulador ou no seu MSX legítimo.',
-      en: 'To play straight in your browser, thanks to the fantastic <a href="https://webmsx.org/">WebMSX</a>. Or download them to play on your own emulator or on a real MSX.' },
+      pt: '<p>Para jogar direto no navegador, graças ao fantástico <a href="https://webmsx.org/">WebMSX</a>. Ou então baixe para jogar no seu próprio emulador ou no seu MSX legítimo.</p>' +
+          '<p>Se você gostou de algum deles, sugiro uma contribuição pelo pix ao lado. Qualquer valor que você achar justo!</p>',
+      en: '<p>To play straight in your browser, thanks to the fantastic <a href="https://webmsx.org/">WebMSX</a>. Or download them to play on your own emulator or on a real MSX.</p>' },
+    "pix.alt": {
+      pt: "QR code do Pix para contribuições",
+      en: "Pix QR code for contributions" },
     "legenda.titulo": {
       pt: "Tela-título",
       en: "Title screen" },
