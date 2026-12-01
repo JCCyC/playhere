@@ -58,7 +58,9 @@
   .autor p { margin: .5rem 0; }
   /* QR code do Pix: só na página em português */
   .autor { flex: 1; }
-  .pix { flex: none; width: 25%; height: auto; border-radius: 6px; }
+  .pix { flex: none; width: 25%; margin: 0; text-align: center; }
+  .pix img { display: block; width: 100%; height: auto; border-radius: 6px; cursor: pointer; }
+  .pix figcaption { font-size: .8rem; margin-top: .4rem; opacity: .85; }
   html[lang="pt-BR"] .autor { text-align: left; }
   html:not([lang="pt-BR"]) .pix { display: none; }
   @media (max-width: 40rem) {
@@ -189,7 +191,11 @@
   <h1 data-t="titulo"></h1>
   <div class="intro">
     <div class="autor" data-t="webmsx"></div>
-    <img class="pix" src="img/pix-jccyc.png" width="140" height="140" data-t-alt="pix.alt">
+    <figure class="pix">
+      <img src="img/pix-jccyc.png" width="140" height="140" data-t-alt="pix.alt"
+           data-pix="00020101021226860014br.gov.bcb.pix2564pix.nubank.com.br/api/placa/1aef9ce3-3c71-451a-866a-7bfb90c6e8ae5204000053039865802BR5913NAO INFORMADO6009SAO PAULO62070503***63045412">
+      <figcaption data-t="pix.dica"></figcaption>
+    </figure>
   </div>
 </header>
 <main>
@@ -255,6 +261,12 @@
     "pix.alt": {
       pt: "QR code do Pix para contribuições",
       en: "Pix QR code for contributions" },
+    "pix.dica": {
+      pt: "Toque no QR code para copiar o código Pix",
+      en: "Tap the QR code to copy the Pix code" },
+    "pix.copiado": {
+      pt: "Código copiado! Cole no app do seu banco, em Pix › Copia e Cola.",
+      en: "Code copied! Paste it into your banking app, under Pix › Copy and Paste." },
     "legenda.titulo": {
       pt: "Tela-título",
       en: "Title screen" },
@@ -317,6 +329,21 @@
     a.href = "https://webmsx.org/?M=" + a.dataset.machine +
       "&P=RAMNORMAL,NODISK&ROM=" + encodeURIComponent(rom) + "&ROM_FORMAT=Normal";
   }
+
+  // Pix: tocar no QR code copia o código "Pix Copia e Cola" para colar no app do banco.
+  // (O payload do QR não é um link; não há URL padrão que abra o app do banco.)
+  const imgPix = document.querySelector("img[data-pix]");
+  imgPix.addEventListener("click", async () => {
+    const codigo = imgPix.dataset.pix;
+    const idioma = document.documentElement.lang === "pt-BR" ? "pt" : "en";
+    try {
+      await navigator.clipboard.writeText(codigo);
+      imgPix.closest("figure").querySelector("figcaption").textContent = TEXTOS["pix.copiado"][idioma];
+    } catch (e) {
+      // Sem acesso à área de transferência: mostra o código para copiar à mão.
+      prompt("Pix Copia e Cola", codigo);
+    }
+  });
 
   // Idioma: o escolhido no seletor (guardado no navegador); senão, português se o
   // navegador preferir português, e inglês nos outros casos.
