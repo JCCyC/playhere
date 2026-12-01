@@ -58,6 +58,10 @@ dados pessoais nem notas internas. Os caminhos relativos dos repositórios dos j
   "Baixar" (`<a class="baixar" href="<zip>" download>`), os dois dentro de `<div class="botoes">`.
   O CSS amplia as imagens com `image-rendering: pixelated`.
 - O autor dos jogos é JCCyC; a página diz isso no cabeçalho e no rodapé.
+- Estatísticas: GoatCounter (script no fim do `<body>`, painel em jccyc.goatcounter.com).
+  Os botões contam cliques como eventos com `data-goatcounter-click`:
+  `jogar-<rom>` e `baixar-<rom>`, sem a versão, para somar entre versões. Jogo novo
+  leva os dois atributos.
 
 ## Screenshots
 
