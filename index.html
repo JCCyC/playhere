@@ -66,18 +66,20 @@
   .intro { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 1rem; }
   .autor { font-size: 1.15rem; }
   .autor p { margin: .5rem 0; }
-  /* QR code do Pix: só na página em português */
-  .autor { flex: 1; }
-  .pix { flex: none; width: 25%; margin: 0; text-align: center; }
-  .pix img { display: block; width: 100%; height: auto; border-radius: 6px; cursor: pointer; }
-  .pix figcaption { font-size: .8rem; margin-top: .4rem; opacity: .85; }
-  html[lang="pt-BR"] .autor { text-align: left; }
+  /* QR code para contribuições: Pix na página em português, PayPal na em inglês */
+  .autor { flex: 1; text-align: left; }
+  .pix, .paypal { flex: none; width: 25%; margin: 0; text-align: center; }
+  .pix img, .paypal img { display: block; width: 100%; height: auto; border-radius: 6px; cursor: pointer; }
+  .paypal img { image-rendering: pixelated; background: #fff; padding: 6%; box-sizing: border-box; }
+  .pix figcaption, .paypal figcaption { font-size: .8rem; margin-top: .4rem; opacity: .85; }
+  .paypal figcaption a { color: inherit; }
   html:not([lang="pt-BR"]) .pix { display: none; }
+  html[lang="pt-BR"] .paypal { display: none; }
   .abaixo { display: none; }
   @media (max-width: 40rem) {
     .intro { flex-direction: column; gap: .75rem; }
-    html[lang="pt-BR"] .autor { text-align: center; }
-    .pix { width: 40vw; }
+    .autor { text-align: center; }
+    .pix, .paypal { width: 40vw; }
     .ao-lado { display: none; }
     .abaixo { display: inline; }
   }
@@ -210,6 +212,11 @@
            data-pix="00020101021226860014br.gov.bcb.pix2564pix.nubank.com.br/api/placa/1aef9ce3-3c71-451a-866a-7bfb90c6e8ae5204000053039865802BR5913NAO INFORMADO6009SAO PAULO62070503***63045412">
       <figcaption data-t="pix.dica"></figcaption>
     </figure>
+    <figure class="paypal">
+      <a href="https://www.paypal.com/donate/?hosted_button_id=S7EHVD6WFEMMW">
+        <img src="img/paypal-doar-qr-code.png" width="140" height="140" data-t-alt="paypal.alt"></a>
+      <figcaption data-t="paypal.dica"></figcaption>
+    </figure>
   </div>
 </header>
 <main>
@@ -271,7 +278,8 @@
     "webmsx": {
       pt: '<p>Para jogar direto no navegador, graças ao fantástico <a href="https://webmsx.org/">WebMSX</a>. Ou então baixe para jogar no seu próprio emulador ou no seu MSX legítimo.</p>' +
           '<p>Se você gostou de algum deles, sugiro uma contribuição pelo pix <span class="ao-lado">ao lado</span><span class="abaixo">abaixo</span>. Qualquer valor que você achar justo!</p>',
-      en: '<p>To play straight in your browser, thanks to the fantastic <a href="https://webmsx.org/">WebMSX</a>. Or download them to play on your own emulator or on a real MSX.</p>' },
+      en: '<p>To play straight in your browser, thanks to the fantastic <a href="https://webmsx.org/">WebMSX</a>. Or download them to play on your own emulator or on a real MSX.</p>' +
+          '<p>If you enjoyed any of them, I\'d welcome a contribution via PayPal, using the QR code <span class="ao-lado">alongside</span><span class="abaixo">below</span>. Whatever amount you think fair!</p>' },
     "pix.alt": {
       pt: "QR code do Pix para contribuições",
       en: "Pix QR code for contributions" },
@@ -281,6 +289,12 @@
     "pix.copiado": {
       pt: "Código copiado! Cole no app do seu banco, em Pix › Copia e Cola.",
       en: "Code copied! Paste it into your banking app, under Pix › Copy and Paste." },
+    "paypal.alt": {
+      pt: "QR code do PayPal para contribuições",
+      en: "PayPal QR code for contributions" },
+    "paypal.dica": {
+      pt: "Escaneie ou toque no QR code para contribuir pelo PayPal",
+      en: "Scan or tap the QR code to donate via PayPal" },
     "legenda.titulo": {
       pt: "Tela-título",
       en: "Title screen" },
