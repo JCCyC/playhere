@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jogue aqui: jogos de MSX</title>
+<title>Jogos de MSX, por JCCyC</title>
 <style>
   :root {
     --fundo: #0b0d1a;
@@ -46,14 +46,13 @@
   h1 {
     margin: 0;
     font-family: ui-monospace, "Courier New", monospace;
-    font-size: clamp(2.2rem, 7vw, 4rem);
+    font-size: clamp(1.3rem, 5.2vw, 3.2rem);
     letter-spacing: .12em;
     text-transform: uppercase;
     background: linear-gradient(90deg, var(--ciano), var(--amarelo), var(--magenta));
     -webkit-background-clip: text; background-clip: text;
     color: transparent;
   }
-  .subtitulo { margin: .5rem 0 0; color: var(--suave); font-size: 1.1rem; }
   .autor { margin: 1rem 0 0; font-size: 1.15rem; }
   .autor strong {
     font-size: 1.3rem;
@@ -163,11 +162,19 @@
 </nav>
 <header>
   <h1 data-t="titulo"></h1>
-  <p class="subtitulo" data-t="subtitulo"></p>
-  <p class="autor" data-t="autor"></p>
+  <p class="autor" data-t="webmsx"></p>
 </header>
 <main>
 <ul class="jogos">
+  <li class="jogo">
+    <h2>Terra Front <span class="maquina">MSX1</span></h2>
+    <p data-t="terrafnt"></p>
+    <div class="telas">
+      <figure><img src="img/terrafnt-titulo.png" width="256" height="192" data-t-alt="terrafnt.alt.titulo" loading="lazy"><figcaption data-t="legenda.titulo"></figcaption></figure>
+      <figure><img src="img/terrafnt-jogo.png" width="256" height="192" data-t-alt="terrafnt.alt.jogo" loading="lazy"><figcaption data-t="legenda.jogo"></figcaption></figure>
+    </div>
+    <a class="jogar" data-rom="terrafnt.rom" data-machine="MSX1A" href="#" data-t="jogar"></a>
+  </li>
   <li class="jogo">
     <h2>Palavrale <span class="maquina">MSX1</span></h2>
     <p data-t="pvrale"></p>
@@ -186,15 +193,6 @@
     </div>
     <a class="jogar" data-rom="skyfight.rom" data-machine="MSX1A" href="#" data-t="jogar"></a>
   </li>
-  <li class="jogo">
-    <h2>Terra Front <span class="maquina">MSX1</span></h2>
-    <p data-t="terrafnt"></p>
-    <div class="telas">
-      <figure><img src="img/terrafnt-titulo.png" width="256" height="192" data-t-alt="terrafnt.alt.titulo" loading="lazy"><figcaption data-t="legenda.titulo"></figcaption></figure>
-      <figure><img src="img/terrafnt-jogo.png" width="256" height="192" data-t-alt="terrafnt.alt.jogo" loading="lazy"><figcaption data-t="legenda.jogo"></figcaption></figure>
-    </div>
-    <a class="jogar" data-rom="terrafnt.rom" data-machine="MSX1A" href="#" data-t="jogar"></a>
-  </li>
 </ul>
 </main>
 <footer>
@@ -208,17 +206,14 @@
   // data-t="..." (conteúdo) ou data-t-alt="..." (texto alternativo da imagem).
   const TEXTOS = {
     "pagina": {
-      pt: "Jogue aqui: jogos de MSX",
-      en: "Play here: MSX games" },
+      pt: "Jogos de MSX, por JCCyC",
+      en: "MSX Games, by JCCyC" },
     "titulo": {
-      pt: "Jogue aqui",
-      en: "Play here" },
-    "subtitulo": {
-      pt: 'Jogos de MSX para jogar no navegador, no <a href="https://webmsx.org/">WebMSX</a>. Sem instalar nada.',
-      en: 'MSX games to play in your browser, on <a href="https://webmsx.org/">WebMSX</a>. Nothing to install.' },
-    "autor": {
-      pt: "Jogos criados por <strong>JCCyC</strong>",
-      en: "Games created by <strong>JCCyC</strong>" },
+      pt: "Jogos de MSX, por JCCyC",
+      en: "MSX Games, by JCCyC" },
+    "webmsx": {
+      pt: 'Para jogar direto no navegador, graças ao fantástico <a href="https://webmsx.org/">WebMSX</a>',
+      en: 'To play straight in your browser, thanks to the fantastic <a href="https://webmsx.org/">WebMSX</a>' },
     "legenda.titulo": {
       pt: "Tela-título",
       en: "Title screen" },
