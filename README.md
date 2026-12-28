@@ -11,7 +11,7 @@ roda no navegador. O WebMSX baixa a ROM deste site e a carrega como um cartucho.
 
 | Jogo        | Máquina | Arquivo        | Download                      | Descrição                                         |
 |-------------|---------|----------------|-------------------------------|---------------------------------------------------|
-| Terra Front | MSX1    | `terrafnt.rom` | `terrafnt_1_0_7_freeware.zip` | Tiro espacial contra ondas de naves inimigas      |
+| Terra Front | MSX1    | `terrafnt.rom` | `terrafnt_1_1_0_freeware.zip` | Tiro espacial contra ondas de naves inimigas      |
 | Palavrale   | MSX1    | `pvrale.rom`   | `pvrale_1_2_4.zip`            | Jogo de adivinhação de palavras em português do Brasil |
 | Skyfighter  | MSX1    | `skyfight.rom` | `skyfight_2_0_1_freeware.zip` | Duelo de naves entre asteroides, 1 ou 2 jogadores |
 
